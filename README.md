@@ -1,4 +1,4 @@
-# Lelyetia的小站
+# lelyetia的小站
 
 我的个人主页，放基本介绍、大学阶段的获奖情况和联系方式。使用 Astro 构建，部署于 GitHub Pages。
 

@@ -24,8 +24,8 @@ export const contactGroups = [
     items: [
       {
         label: "GitHub",
-        value: "Lelyetia",
-        href: "https://github.com/Lelyetia",
+        value: "lelyetia",
+        href: "https://github.com/lelyetia",
         icon: "/images/contact/github.png",
         iconAlt: "GitHub"
       }

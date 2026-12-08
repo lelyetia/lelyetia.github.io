@@ -12,8 +12,8 @@ import CoverGallery from "../components/CoverGallery.astro";
 import '../styles/cover-gallery.css';
 
 const {
-  title = "Lelyetia的小站",
-  description = "Lelyetia的个人小站：个人简介、获奖情况与联系方式。",
+  title = "lelyetia的小站",
+  description = "lelyetia的个人小站：个人简介、获奖情况与联系方式。",
   home = false,
   headings = []
 } = Astro.props;
@@ -45,7 +45,7 @@ const contentAnimation = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
-    <meta property="og:site_name" content="Lelyetia的小站" />
+    <meta property="og:site_name" content="lelyetia的小站" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:type" content={home ? "website" : "article"} />
     <meta property="og:title" content={title} />
@@ -71,8 +71,8 @@ const contentAnimation = {
     <div class="navigation-progress" aria-hidden="true"></div>
     <header class="site-header" data-site-header transition:name="site-header" transition:animate="none">
       <div class="header-inner">
-        <a class="brand" href="/" aria-label="Lelyetia 主页">
-          <span class="brand-mark"><Icon name="home" size={26} /></span><span>Lelyetia</span>
+        <a class="brand" href="/" aria-label="lelyetia 主页">
+          <span class="brand-mark"><Icon name="home" size={26} /></span><span>lelyetia</span>
         </a>
         <nav class="site-nav" id="site-navigation" aria-label="主导航">
           {navigation.map((item) => <a href={item.href} aria-current={isCurrentPage(item.href) ? "page" : undefined}>{item.label}</a>)}
@@ -100,7 +100,7 @@ const contentAnimation = {
       <div class="site-main" transition:name="main-content" transition:animate={contentAnimation}><slot /></div>
       <footer class="site-footer" data-reveal>
         <div class="footer-inner">
-          <p class="footer-copy">© 2026 Lelyetia</p>
+          <p class="footer-copy">© 2026 lelyetia</p>
           <a class="back-to-top" href="#top" data-astro-reload>回到顶部 <Icon name="arrow-up" size={15} /></a>
         </div>
       </footer>
