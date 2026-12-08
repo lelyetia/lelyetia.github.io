@@ -1,6 +1,6 @@
 # lelyetia的小站
 
-我的个人主页，放基本介绍、大学阶段的获奖情况和联系方式。使用 Astro 构建，部署于 GitHub Pages。
+我的个人主页，放基本介绍、大学阶段的获奖情况、收藏的网站和联系方式。使用 Astro 构建，部署于 GitHub Pages。
 
 [访问主页](https://lelyetia.github.io/)
 
@@ -28,6 +28,7 @@ npm run preview
 
 - 个人介绍：`src/pages/index.astro`
 - 获奖情况：`src/data/awards.js`（只写文字，不放证书图片）
+- 收藏网站：`src/data/links.js`（在对应分类里加一行 `{ name, url }`）
 - 联系方式：`src/data/contacts.js`（只写公开的联系方式）
 - 历史封面：`public/images/covers/`
 

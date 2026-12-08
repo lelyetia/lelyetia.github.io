@@ -1,0 +1,100 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { linkCategories } from "../data/links.js";
+---
+
+<BaseLayout title="我收藏的网站 | lelyetia的小站" description="lelyetia 在学习中收藏的网站，按主题分类整理。">
+  <main class="content-page">
+    <header class="editorial-header" data-reveal>
+      <div class="editorial-header-copy">
+        <h1>我收藏的网站</h1>
+        <p class="editorial-lead">学习中常用、觉得有帮助的网站，按主题分类整理。</p>
+      </div>
+    </header>
+
+    <nav class="links-toc" aria-label="分类目录" data-reveal>
+      {linkCategories.map((category) => (
+        <a href={`#${category.id}`} data-astro-reload>{category.title}<span>{category.items.length}</span></a>
+      ))}
+    </nav>
+
+    {linkCategories.map((category) => (
+      <section class="links-category" id={category.id} aria-labelledby={`${category.id}-title`} data-reveal>
+        <h2 id={`${category.id}-title`}>{category.title}</h2>
+        <ol>
+          {category.items.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noreferrer">{item.name}</a>
+              {item.extra?.map((link) => (
+                <span class="links-extra"> · <a href={link.url} target="_blank" rel="noreferrer">{link.name}</a></span>
+              ))}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</BaseLayout>
+
+<style>
+  .links-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0 0 2rem;
+  }
+  .links-toc a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+  .links-toc a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .links-toc span {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .links-category {
+    margin: 0 0 2rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    scroll-margin-top: 6rem;
+  }
+  .links-category h2 {
+    margin: 0 0 0.8rem;
+    font-size: 1.2rem;
+  }
+  .links-category ol {
+    margin: 0;
+    padding-left: 1.6rem;
+    line-height: 1.95;
+  }
+  .links-category li::marker {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .links-category a {
+    color: var(--link);
+    text-decoration: none;
+  }
+  .links-category a:hover {
+    color: var(--link-hover);
+    text-decoration: underline;
+  }
+  .links-extra {
+    color: var(--muted);
+    font-size: 0.92em;
+  }
+</style>

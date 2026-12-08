@@ -1,7 +1,14 @@
 import { awardItems } from "../data/awards.js";
+import { linkCategories } from "../data/links.js";
 
 export async function GET() {
   const items = [
+    ...linkCategories.flatMap((category) => category.items.map((item) => ({
+      title: item.name,
+      href: item.url,
+      category: `收藏网站 · ${category.title}`,
+      keywords: category.title
+    }))),
     ...awardItems.map((award) => ({
       title: award.title,
       href: `/awards/#${award.slug}`,
