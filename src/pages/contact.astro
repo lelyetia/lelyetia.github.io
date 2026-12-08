@@ -1,0 +1,98 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { contactGroups } from "../data/contacts.js";
+
+type PublicContactRow = {
+  label: string;
+  value: string;
+  href?: string;
+  copyValue?: string;
+  icon?: string;
+  note?: string;
+};
+
+const publicRows: PublicContactRow[] = [
+  ...contactGroups.flatMap((group) => group.items).map((item) => ({
+    label: item.label,
+    value: item.value,
+    href: item.href,
+    copyValue: item.href?.startsWith("mailto:") ? item.value : undefined,
+    icon: item.icon
+  })),
+  {
+    label: "微信公众号",
+    value: "Lelyetia的小作坊",
+    copyValue: "Lelyetia的小作坊",
+    icon: "/images/contact/wechat.png",
+    note: "微信搜索公众号名称关注"
+  }
+];
+---
+
+<BaseLayout title="联系方式 | Lelyetia的小站" description="通过邮箱、GitHub 或微信公众号与 Lelyetia 联系。">
+  <main class="content-page">
+    <header class="editorial-header" data-reveal>
+      <div class="editorial-header-copy">
+        <h1>联系方式</h1>
+        <p class="editorial-lead">可以通过邮箱、GitHub 或微信公众号与我联系。</p>
+      </div>
+    </header>
+
+    <section class="open-block contact-section" aria-labelledby="public-connect-title" data-reveal>
+      <div class="open-section-head">
+        <div class="open-section-title">
+          <h2 id="public-connect-title">公开联系方式</h2>
+        </div>
+      </div>
+
+      <div class="contact-row-list">
+        {publicRows.map((item) => (
+          <article class="contact-row surface-interactive">
+            <div class="contact-icon" aria-hidden="true">
+              {item.icon ? <img src={item.icon} alt="" loading="lazy" decoding="async" /> : <span>{item.label.slice(0, 1)}</span>}
+            </div>
+
+            <div class="contact-row-main">
+              <span class="contact-row-label">{item.label}</span>
+              <div class="contact-row-value">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={item.href.startsWith("mailto:") ? undefined : "noreferrer"}
+                  >
+                    {item.value}
+                  </a>
+                ) : (
+                  <strong>{item.value}</strong>
+                )}
+                {item.note && <span class="contact-row-note">{item.note}</span>}
+              </div>
+            </div>
+
+            <div class="contact-row-actions">
+              {item.copyValue && (
+                <button
+                  class="copy-btn js-only"
+                  type="button"
+                  data-copy-value={item.copyValue}
+                  aria-label={`复制 ${item.label}`}
+                >
+                  <span class="copy-icon-default"><Icon name="copy" size={14} /></span>
+                  <span class="copy-icon-done" hidden><Icon name="check" size={14} /></span>
+                  <span data-copy-label>复制</span>
+                </button>
+              )}
+              {item.href && !item.href.startsWith("mailto:") && (
+                <a class="contact-action-link" href={item.href} target="_blank" rel="noreferrer">
+                  访问 <Icon name="arrow-up-right" size={14} />
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

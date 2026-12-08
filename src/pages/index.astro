@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import { awardItems } from "../data/awards.js";
+
+const sortedAwards = [...awardItems].sort((a, b) => b.date.localeCompare(a.date));
+const recentAwards = sortedAwards.slice(0, 4);
+---
+
+<BaseLayout home>
+  <main class="home-page" aria-label="主页内容">
+    <section class="about-card surface-interactive" aria-labelledby="about-heading" data-reveal>
+      <h2 id="about-heading">关于我</h2>
+      <p>
+        中国普通大学本科生，目前<strong>大三</strong>在读，喜欢研究<strong>计算机科学、人工智能（传统机器学习与深度学习）、计算机视觉、计算机图形学</strong>等领域的知识。
+      </p>
+      <p>
+        Q&amp;A：喜欢玩的游戏？答：<strong>Minecraft</strong>、《城市：天际线》。
+      </p>
+      <p>
+        这个小站记录我的基本信息和大学阶段的获奖情况。如需交流，欢迎通过<a class="inline-accent-link" href="/contact/">联系方式</a>中的邮箱找我。
+      </p>
+    </section>
+
+    <section class="home-section" aria-labelledby="milestones-heading" data-reveal>
+      <div class="open-section-head">
+        <div class="open-section-title">
+          <h2 id="milestones-heading">近期获奖</h2>
+        </div>
+        <a class="section-more-link" href="/awards/">全部获奖情况 <Icon name="arrow-right" size={15} /></a>
+      </div>
+
+      <div class="milestone-list">
+        {recentAwards.map((award) => (
+          <article class="milestone-row surface-interactive">
+            <div class="milestone-meta">
+              <time class="milestone-date" datetime={award.date}>{award.dateLabel}</time>
+              <span class:list={["level-pill", award.level === "national" ? "level-pill-national" : "level-pill-provincial"]}>
+                {award.levelLabel}
+              </span>
+            </div>
+            <h3 class="milestone-title">{award.title}</h3>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

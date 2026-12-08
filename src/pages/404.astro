@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+---
+
+<BaseLayout title="页面未找到 | Lelyetia的小站" description="所访问的页面不存在或已下线。">
+  <main class="content-page">
+    <section class="not-found-panel" data-reveal>
+      <p class="editorial-eyebrow"><span></span> 404 / NOT FOUND</p>
+      <h1>这页内容似乎迷路了</h1>
+      <p class="not-found-lead">你访问的链接可能已调整或下线。可以从下方入口继续浏览。</p>
+      <div class="not-found-actions">
+        <a class="btn-primary" href="/"><Icon name="home" size={18} /> 返回主页</a>
+        <a class="btn-secondary" href="/awards/"><Icon name="award" size={18} /> 获奖情况</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

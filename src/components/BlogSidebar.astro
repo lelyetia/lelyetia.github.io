@@ -1,0 +1,33 @@
+---
+import Icon from "./Icon.astro";
+
+const sidebarTags = ["人工智能", "计算机视觉", "计算机图形学", "Python", "C++"];
+---
+
+<aside class="blog-sidebar" aria-label="博客侧栏" transition:name="blog-sidebar" transition:persist transition:animate="none">
+  <section class="profile-card" aria-label="个人资料与标签" data-reveal>
+    <a class="profile-avatar-wrap" href="/contact/" aria-label="查看 Lelyetia 的联系方式">
+      <img class="profile-avatar" src="/images/profile/lelyetia-avatar.png" alt="Lelyetia 的头像" width="633" height="633" decoding="async" />
+      <span class="profile-avatar-overlay" aria-hidden="true"><Icon name="mail" size={32} /></span>
+    </a>
+
+    <div class="profile-identity">
+      <h2 class="profile-name">Lelyetia</h2>
+      <p class="profile-bio">大三本科在读，喜欢研究计算机科学、人工智能与计算机图形学。</p>
+    </div>
+
+    <div class="profile-actions">
+      <a class="profile-contact" href="/contact/"><Icon name="mail" size={17} /> 联系我 <Icon name="arrow-right" size={16} /></a>
+      <div class="profile-quick-links" aria-label="快捷入口">
+        <a class="profile-icon-link" href="https://github.com/Lelyetia" target="_blank" rel="noreferrer" aria-label="前往 GitHub 主页" title="GitHub">
+          <Icon name="github" size={18} />
+        </a>
+      </div>
+    </div>
+
+    <div class="profile-topics" aria-labelledby="topics-title">
+      <h2 class="sidebar-title" id="topics-title">标签</h2>
+      <ul class="topic-tags">{sidebarTags.map((tag) => <li>{tag}</li>)}</ul>
+    </div>
+  </section>
+</aside>

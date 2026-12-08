@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { awardItems } from "../data/awards.js";
+
+const sortedAwardItems = [...awardItems].sort((a, b) => b.date.localeCompare(a.date));
+const years = [...new Set(sortedAwardItems.map((item) => item.year ?? item.date.slice(0, 4)))];
+const groupedByYear = years.map((year) => ({
+  year,
+  items: sortedAwardItems.filter((item) => (item.year ?? item.date.slice(0, 4)) === year)
+}));
+---
+
+<BaseLayout title="获奖情况 | Lelyetia的小站" description="Lelyetia 的大学阶段获奖情况归档。">
+  <main class="content-page">
+    <header class="editorial-header" data-reveal>
+      <div class="editorial-header-copy">
+        <h1>获奖情况</h1>
+        <p class="editorial-lead">大学阶段获奖与立项时间轴归档。</p>
+      </div>
+    </header>
+
+    <div class="filter-toolbar js-only" role="toolbar" aria-label="筛选获奖级别" data-award-filters data-reveal>
+      <button class="filter-chip" type="button" data-award-filter="all" aria-pressed="true">全部</button>
+      <button class="filter-chip" type="button" data-award-filter="national" aria-pressed="false">国家级</button>
+      <button class="filter-chip" type="button" data-award-filter="provincial" aria-pressed="false">省级</button>
+    </div>
+
+    <div class="timeline-groups">
+      {groupedByYear.map((group) => (
+        <section class="timeline-year-section" aria-labelledby={`year-${group.year}`} data-award-year-group>
+          <div class="timeline-year-head">
+            <h2 id={`year-${group.year}`}>{group.year}</h2>
+            <span class="timeline-year-line" aria-hidden="true"></span>
+          </div>
+
+          <div class="timeline-track">
+            {group.items.map((award) => {
+              return (
+                <article
+                  class="timeline-item"
+                  id={award.slug}
+                  data-award-item
+                  data-award-levels={(award.levels ?? [award.level]).join(",")}
+                >
+                  <span
+                    class:list={["timeline-node", award.level === "national" ? "timeline-node-gold" : "timeline-node-blue"]}
+                    aria-hidden="true"
+                  ></span>
+                  <div class="timeline-card surface-interactive">
+                    <div class="timeline-card-meta">
+                      <time class="timeline-month" datetime={award.date}>{award.dateLabel}</time>
+                      <span class:list={["level-pill", award.level === "national" ? "level-pill-national" : "level-pill-provincial"]}>
+                        {award.levelLabel}
+                      </span>
+                    </div>
+
+                    <div class="timeline-card-body">
+                      <h3>{award.title}</h3>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+  </main>
+</BaseLayout>
